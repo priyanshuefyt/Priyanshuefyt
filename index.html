@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ece9e2">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="description" content="Independent video XML presets, Elite Motion projects and After Effects projects. Pay by UPI, get unlock code on Instagram, enter code and download.">
 <title>Priyanshuefyt — XML · Elite Motion · After Effects Storefront</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -257,6 +258,29 @@ dialog::backdrop{background:#171512a8;backdrop-filter:blur(7px)}
 @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:40px}.store-grid{grid-template-columns:repeat(2,1fr)}.process-grid{grid-template-columns:repeat(2,1fr)}.settings-grid{grid-template-columns:1fr}.format-grid{grid-template-columns:1fr}.format-tile{min-height:0}}
 @media(max-width:560px){.container{width:calc(100% - 34px)}.section{padding:60px 0}.brand{font-size:17px}.hide-mobile{display:none}.mobile-label{display:inline}.store-grid{grid-template-columns:1fr}.toolbar{width:100%}.search{flex:1;width:0}.filters{flex-direction:column;align-items:flex-start}.hero-stats{gap:10px}.stat+.stat{padding-left:12px}.stat strong{font-size:26px}.process-grid{grid-template-columns:1fr}.two-fields,.code-steps{grid-template-columns:1fr}.modal-inner{padding:27px 22px}.code-input-row{flex-direction:column}.unlock-btn{padding:14px}.tiles{grid-template-columns:1fr 1fr}.order-details{grid-template-columns:1fr}.footer-content{flex-direction:column;align-items:flex-start}.owner-row{grid-template-columns:1fr 1fr;grid-template-areas:"name name" "cat price" "code code" "pub del"}.owner-row .c-del{justify-self:end}.upload-panel{padding:18px}}
 </style>
+  <script data-arena-recording="true">(function(){
+"use strict";
+var SK="__arena_rec",RRWEB_CDN="https://cdn.jsdelivr.net/npm/rrweb@2.0.0-alpha.4/dist/rrweb.min.js";
+var MAX_RECORDING_MS=600000,MAX_RRWEB_EVENTS=30000,MAX_INTERACTIONS=5000,MAX_CURSOR_POINTS=10000,recStopped=false;
+var stored=null;try{var raw=sessionStorage.getItem(SK);if(raw)stored=JSON.parse(raw);}catch(ex){}
+var meta=stored?stored.m||null:null,rrwebEvents=stored?stored.r||[]:[],rrwebStarted=false,startTime=stored?stored.st||Date.now():Date.now();
+var interactions=stored?stored.i||[]:[],cursorPath=stored?stored.c||[]:[],lastCursorSample=0,lastScrollSample=0;
+var pageHeight=document.documentElement.scrollHeight;
+var viewport={width:window.innerWidth,height:window.innerHeight};
+function isCapped(){if(recStopped)return true;if(Date.now()-startTime>=MAX_RECORDING_MS){recStopped=true;return true;}return false;}
+function persist(){try{var d=JSON.stringify({r:rrwebEvents,i:interactions,c:cursorPath,m:meta,st:startTime});sessionStorage.setItem(SK,d);}catch(ex){rrwebEvents=rrwebEvents.slice(Math.floor(rrwebEvents.length/2));try{sessionStorage.setItem(SK,JSON.stringify({r:rrwebEvents,i:interactions,c:cursorPath,m:meta,st:startTime}));}catch(ex2){}}}
+setInterval(persist,5000);
+window.addEventListener("resize",function(){viewport={width:window.innerWidth,height:window.innerHeight};pageHeight=document.documentElement.scrollHeight;});
+document.addEventListener("click",function(e){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;var el=e.target;var tag=el.tagName?el.tagName.toLowerCase():"";var text=(el.textContent||"").trim().substring(0,80);var classes=el.className&&typeof el.className==="string"?el.className.substring(0,120):"";interactions.push({type:"click",t:Date.now()-startTime,x:Math.round(e.clientX),y:Math.round(e.clientY),element:{tag:tag,text:text,classes:classes}});},true);
+window.addEventListener("scroll",function(){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;var now=Date.now();if(now-lastScrollSample<200)return;lastScrollSample=now;var scrollY=Math.round(window.scrollY||window.pageYOffset||0);var depthPct=pageHeight>viewport.height?Math.min(100,Math.round(((scrollY+viewport.height)/pageHeight)*100)):100;interactions.push({type:"scroll",t:now-startTime,y:scrollY,depth_pct:depthPct});},{passive:true});
+document.addEventListener("mousemove",function(e){if(isCapped()||cursorPath.length>=MAX_CURSOR_POINTS)return;var now=Date.now();if(now-lastCursorSample<250)return;lastCursorSample=now;cursorPath.push([Math.round(e.clientX),Math.round(e.clientY),now-startTime]);},{passive:true});
+document.addEventListener("keydown",function(e){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"))return;interactions.push({type:"keydown",t:Date.now()-startTime,key:e.key});},true);
+function buildAnalytics(){if(!meta)return null;var ph=document.documentElement.scrollHeight;var maxScroll=0,clickElements={},firstClick=null,firstScroll=null,totalDistance=0;for(var i=0;i<interactions.length;i++){var ev=interactions[i];if(ev.type==="scroll"){if(ev.depth_pct>maxScroll)maxScroll=ev.depth_pct;if(!firstScroll)firstScroll=ev.t;}if(ev.type==="click"){if(!firstClick)firstClick=ev.t;var key=ev.element.tag+":"+ev.element.text.substring(0,30);clickElements[key]=true;}}for(var j=1;j<cursorPath.length;j++){var dx=cursorPath[j][0]-cursorPath[j-1][0];var dy=cursorPath[j][1]-cursorPath[j-1][1];totalDistance+=Math.sqrt(dx*dx+dy*dy);}var duration=Date.now()-startTime;var clickHeatmap=[];for(var k=0;k<interactions.length;k++){if(interactions[k].type==="click")clickHeatmap.push([interactions[k].x,interactions[k].y]);}return{generation_id:meta.generationId,tournament_id:meta.tournamentId,started_at:new Date(startTime).toISOString(),ended_at:new Date().toISOString(),duration_ms:duration,viewport:viewport,page_height:ph,interactions:interactions,cursor_path:cursorPath,click_heatmap:clickHeatmap,summary:{total_clicks:clickHeatmap.length,total_scrolls:interactions.filter(function(e){return e.type==="scroll";}).length,max_scroll_depth_pct:maxScroll,unique_elements_clicked:Object.keys(clickElements).length,time_to_first_click_ms:firstClick,time_to_first_scroll_ms:firstScroll,cursor_distance_px:Math.round(totalDistance),active_time_ms:duration}};}
+function loadRrweb(){if(rrwebStarted)return;rrwebStarted=true;var s=document.createElement("script");s.src=RRWEB_CDN;s.onload=function(){var rec=(window.rrweb&&window.rrweb.record)||window.rrwebRecord;if(!rec)return;rec({emit:function(event){if(rrwebEvents.length>=MAX_RRWEB_EVENTS||isCapped())return;rrwebEvents.push(event);}});};s.onerror=function(){};document.head.appendChild(s);}
+window.addEventListener("message",function(e){if(!e.data||typeof e.data.type!=="string")return;if(e.data.type==="arena:init"){if(!meta)startTime=Date.now();meta={generationId:e.data.generationId||e.data.modelId,tournamentId:e.data.tournamentId};persist();loadRrweb();if(e.source)e.source.postMessage({type:"arena:init-ack",generationId:meta.generationId},"*");}if(e.data.type==="arena:flush"){var resp={type:"arena:recording-data",generationId:meta?meta.generationId:null,rrwebEvents:rrwebEvents,analytics:buildAnalytics()};try{sessionStorage.removeItem(SK);}catch(ex){}if(e.source)e.source.postMessage(resp,"*");}});
+loadRrweb();
+})();</script>
+  <script data-arena-views="true">(function(){var isTop=false;try{isTop=window.self===window.top;}catch(e){}if(!isTop)return;window.__ARENA_META={generationId:"glm-5-turbo",tournamentId:"18f13ed4-bcf1-4aa8-b746-0e76d4566108"};var payload={tournamentId:"18f13ed4-bcf1-4aa8-b746-0e76d4566108",modelId:"glm-5-turbo"};try{var r=document.referrer;if(r){var u=new URL(r);payload.referrerDomain=u.hostname;}}catch(e){}try{var vid=null;try{vid=localStorage.getItem('arena_vid');}catch(e){}if(!vid){vid=typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)).slice(0,32);try{localStorage.setItem('arena_vid',vid);}catch(e){}}if(vid)payload.viewerId=vid;}catch(e){}try{fetch("https://www.designarena.ai/api/agon/page-views",{"method":"POST","headers":{"Content-Type":"application/json"},"body":JSON.stringify(payload),"keepalive":true});}catch(e){}})();</script>
 </head>
 <body id="top">
 
@@ -359,7 +383,7 @@ dialog::backdrop{background:#171512a8;backdrop-filter:blur(7px)}
 <div class="store-grid" id="storeGrid"></div>
 <div class="footnote">
 <span>Inspectable sample · Single-user license · INR pricing · Premium = Code Protected</span>
-<span id="connectionText">Local preview · Code system active · XML + Projects</span>
+<span id="connectionText">Server synced · Code system active · XML + Projects</span>
 </div>
 </div>
 </section>
@@ -377,7 +401,7 @@ dialog::backdrop{background:#171512a8;backdrop-filter:blur(7px)}
 </div>
 </div>
 <div class="notice connection-banner" id="backendNotice">
-<strong>Local preview mode.</strong> Yahan XML preset, Elite Motion project ya After Effects project upload karo. Price set karte hi us file ke liye <b>🔑 Unlock Code</b> set karne ka option aa jayega. Wahi code buyer ko Instagram DM par dena hai.
+<strong>Server-synced mode.</strong> Yahan XML preset, Elite Motion project ya After Effects project upload karo — file server par save hogi aur <b>sab phones par website se accessible</b> hogi. Price set karte hi us file ke liye <b>🔑 Unlock Code</b> set karne ka option aa jayega. Wahi code buyer ko Instagram DM par dena hai.
 </div>
 <div class="locked" id="consoleLocked">
 <div class="lock-symbol">⌑</div>
@@ -447,7 +471,7 @@ dialog::backdrop{background:#171512a8;backdrop-filter:blur(7px)}
 <div class="heading" style="align-items:flex-start">
 <div>
 <h3 class="panel-title">Upload files</h3>
-<p class="description" style="margin-top:8px;max-width:660px">Teen tarah ki files upload kar sakte ho — XML presets, Elite Motion projects aur After Effects projects. Project files browser ke IndexedDB storage me save hoti hain (localStorage ki 5 MB limit ispe apply nahi hoti).</p>
+<p class="description" style="margin-top:8px;max-width:660px">Teen tarah ki files upload kar sakte ho — XML presets, Elite Motion projects aur After Effects projects. Files <b>server par save hoti hain</b> — ek phone se upload karoge toh sab phones par website se accessible hongi. Badi files (250 MB tak) direct cloud storage par upload hoti hain.</p>
 </div>
 <span class="pill" id="storageInfo">0 files · 0 KB</span>
 </div>
@@ -506,7 +530,7 @@ dialog::backdrop{background:#171512a8;backdrop-filter:blur(7px)}
 <strong>4.</strong> Buyer order banata hai, UPI pay karta hai, UTR submit karta hai.<br>
 <strong>5.</strong> Tum bank me verify karke Instagram DM par code bhejte ho.<br>
 <strong>6.</strong> Buyer code enter karta hai → file turant unlock + download.</p>
-<div class="notice spaced">Project files (.amproj / .aep / .mogrt) browser ke IndexedDB me store hote hain. Backup export ZIP me files + codes dono aate hain.</div>
+<div class="notice spaced">Project files (.amproj / .aep / .mogrt) cloud storage me store hoti hain — sab devices par accessible. Backup export me files ka metadata + codes aate hain.</div>
 <a class="btn insta-btn small" data-ig-dm href="https://ig.me/m/priyanshuefyt_deletedid" target="_blank" rel="noopener">Test Instagram DM ↗</a>
 </div>
 </div>
@@ -587,7 +611,7 @@ dialog::backdrop{background:#171512a8;backdrop-filter:blur(7px)}
 <p class="error" id="loginError" hidden></p>
 <button class="btn solid full submit" type="submit">Unlock console — Upload, Set Price &amp; Code ↗</button>
 </form>
-<p class="fine">Local preview browser me hi save hota hai. Live site par isko server login se secure karo.</p>
+<p class="fine">Files server par store hoti hain — sab devices par shared. Console owner passphrase se protected hai.</p>
 </div>
 </dialog>
 
@@ -812,6 +836,14 @@ const kindOf=cat=>cat==='elite'||cat==='ae'?cat:'xml';
 const extOf=n=>{const m=/\.([a-z0-9]+)$/i.exec(n||'');return m?m[1].toLowerCase():''};
 const detectKind=n=>{const e=extOf(n);for(const k in FORMATS){if(FORMATS[k].exts.includes(e))return k}return null};
 
+/* ---------- Server-backed storage (Supabase) ----------
+   Files ab server par store hoti hain — ek phone se upload karoge, toh sab phones
+   par website se accessible hongi. XML files ka text DB me, binary project files
+   Supabase Storage bucket me (direct upload — badi files bhi support). */
+const SUPA_URL='https://enoturydoneexhqvroec.supabase.co';
+const SUPA_ANON='sb_publishable_n-VUBflRzCpYtGuIVdMT_A__1FJ921u';
+const BUCKET='asset-files';
+
 /* ---------- Settings (UPI + Instagram) ---------- */
 let settings=Object.assign({upi:CONFIG.upi,ig:CONFIG.igHandle},(safeRead(KEYS.settings,{})||{}));
 const upiId=()=>String(settings.upi||'').trim();
@@ -860,31 +892,8 @@ function openDMHelper(withOrder){
   if(bad)toast('⚠ Instagram username set nahi hai — Owner: Store settings me daalo');
 }
 
-/* ---------- IndexedDB blob storage (project files ke liye) ---------- */
-const IDB_NAME='pef_assets_db',IDB_STORE='blobs';
-const memBlobs=new Map();
-let dbp=null,idbOK=true;
-
-function openDB(){
-  if(dbp)return dbp;
-  dbp=new Promise((res,rej)=>{
-    if(!('indexedDB' in window)){rej(new Error('IndexedDB unavailable'));return}
-    const r=indexedDB.open(IDB_NAME,1);
-    r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains(IDB_STORE))db.createObjectStore(IDB_STORE)};
-    r.onsuccess=()=>res(r.result);
-    r.onerror=()=>rej(r.error||new Error('IndexedDB open failed'));
-  });
-  return dbp;
-}
-function idbTx(mode,fn){
-  return openDB().then(db=>new Promise((res,rej)=>{
-    const tx=db.transaction(IDB_STORE,mode);
-    const out=fn(tx.objectStore(IDB_STORE));
-    tx.oncomplete=()=>res(out&&'result' in out?out.result:true);
-    tx.onerror=()=>rej(tx.error||new Error('IndexedDB error'));
-    tx.onabort=()=>rej(tx.error||new Error('IndexedDB aborted'));
-  }));
-}
+/* ---------- File reading helpers (upload preview compute karne ke liye) ----------
+   Blob storage ab server (Supabase Storage) par hai. */
 async function toArrayBuffer(blob){
   try{return await blob.arrayBuffer()}catch{return await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsArrayBuffer(blob)})}
 }
@@ -892,31 +901,68 @@ async function readBytes(blob,n){return new Uint8Array(await toArrayBuffer(blob.
 async function readText(blob){
   try{return await blob.text()}catch{return await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsText(blob)})}
 }
-async function putBlob(id,blob){
-  try{
-    const d=await toArrayBuffer(blob);
-    await idbTx('readwrite',s=>s.put({t:blob.type||'application/octet-stream',d},id));
-    return true;
-  }catch(e){idbOK=false;memBlobs.set(id,blob);return false}
-}
-async function getBlob(id){
-  try{
-    const rec=await idbTx('readonly',s=>s.get(id));
-    if(rec){
-      if(rec instanceof Blob)return rec;
-      if(rec.d)return new Blob([rec.d],{type:rec.t||'application/octet-stream'});
-    }
-  }catch(e){}
-  return memBlobs.get(id)||null;
-}
-async function delBlob(id){memBlobs.delete(id);try{await idbTx('readwrite',s=>s.delete(id))}catch(e){}}
-async function allBlobKeys(){try{return (await idbTx('readonly',s=>s.getAllKeys()))||[]}catch(e){return [...memBlobs.keys()]}}
 
 /* ---------- State ---------- */
 let live=false,isOwner=false,busy=false,category='all',preview=null,selectedFile=null,currentOrder=null,confirmOrder=null;
-let files=[],buyerOrders=readArr(KEYS.orders),library=readArr(KEYS.library),ownerOrders=[];
+let files=[],buyerOrders=[],library=readArr(KEYS.library),ownerOrders=[];
 let uploadKind=null,removeArm=null;
 let codeFails=0,codeLockUntil=0;
+
+/* ---------- API helpers (server se data fetch / sync) ---------- */
+function ownerHdr(){return {'Content-Type':'application/json','x-owner-pass':OWNER_PASSWORD}}
+async function apiGet(path,owner){
+  const res=await fetch(path,{headers:owner?{'x-owner-pass':OWNER_PASSWORD}:{}});
+  if(!res.ok){const j=await res.json().catch(()=>({}));throw new Error(j.error||('HTTP '+res.status))}
+  return res.json();
+}
+async function apiSend(path,method,body,owner){
+  const res=await fetch(path,{method,headers:owner?ownerHdr():{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  if(!res.ok){const j=await res.json().catch(()=>({}));throw new Error(j.error||('HTTP '+res.status))}
+  return res.json();
+}
+/* ArrayBuffer -> base64 (small-file fallback upload ke liye) */
+function arrayBufferToBase64(buf){
+  const u8=new Uint8Array(buf);let s='';
+  for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));
+  return btoa(s);
+}
+/* Binary file Supabase Storage par upload.
+   Primary: signed upload URL (server token issue karta hai) — direct PUT, badi files bhi (250 MB tak), API body limit se bachata hai.
+   Fallback: base64 via API (service role) — chhoti files (<=3 MB) ke liye. */
+async function uploadToStorage(path,file,contentType){
+  try{
+    const r=await apiSend('/api/upload-url','POST',{path},true);
+    if(r.signedUrl){
+      const res=await fetch(r.signedUrl,{method:'PUT',headers:{'apikey':SUPA_ANON,'Authorization':'Bearer '+SUPA_ANON,'x-upsert':'true','Content-Type':contentType||'application/octet-stream'},body:file});
+      if(res.ok)return path;
+      console.warn('signed PUT failed '+res.status);
+    }
+  }catch(e){console.warn('signed upload unavailable, trying fallback:',e.message)}
+  if(file.size<=3*1024*1024){
+    const b64=arrayBufferToBase64(await toArrayBuffer(file));
+    await apiSend('/api/upload','POST',{path,fileBase64:b64,contentType:contentType||'application/octet-stream'},true);
+    return path;
+  }
+  throw new Error('Upload fail — signed upload URL kaam nahi kiya aur file fallback limit (3 MB) se badi hai. Network check karo ya chhoti file try karo.');
+}
+/* DB row -> frontend asset object */
+function mapAsset(a){
+  return{id:a.id,name:a.name,title:a.title||'',category:CATS.includes(a.category)?a.category:'other',price:Number(a.price)||0,unlockCode:a.unlock_code||a.unlockCode||'',hasCode:a.hasCode!=null?!!a.hasCode:!!(a.unlock_code||a.unlockCode||''),preview:a.preview||'',text:'',mime:a.mime||'application/octet-stream',size:Number(a.size)||0,published:a.published===true,sample:a.sample===true,storagePath:a.storage_path||a.storagePath||'',createdAt:a.created_at?new Date(a.created_at).getTime():(a.createdAt?Number(a.createdAt):Date.now())};
+}
+async function reloadFiles(){
+  try{const data=await apiGet('/api/files',isOwner);files=(data||[]).map(mapAsset)}catch(e){files=[];console.warn('load files fail',e)}
+  renderStore();if(isOwner)renderOwner();
+}
+async function reloadOrders(){
+  try{
+    const phone=localStorage.getItem('pef_buyer_phone')||'';
+    const url=isOwner?'/api/orders':('/api/orders'+(phone?('?phone='+encodeURIComponent(phone)):''));
+    buyerOrders=await apiGet(url,isOwner);
+  }catch(e){buyerOrders=[];console.warn('load orders fail',e)}
+}
+async function verifyCode(fileId,code){
+  try{const res=await fetch('/api/verify-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fileId,code})});return await res.json()}catch(e){return{ok:false,error:'Network error — try again'}}
+}
 
 const seedData=[
 {id:'sample-flare',name:'anamorphic-flare.xml',title:'Anamorphic Flare — Premium',category:'effects',price:149,unlockCode:'FLARE149',preview:'<?xml version="1.0" encoding="UTF-8"?>\n<videoEffect name="Anamorphic Flare">\n  <parameters>\n    <parameter id="intensity" value="0.82"/>\n    <parameter id="angle" value="12.0"/>\n    <parameter id="threshold" value="0.74"/>\n    <parameter id="tint" value="#BFD4E6"/>\n  </parameters>\n  <!-- Premium full file unlocks with code -->\n</videoEffect>'},
@@ -975,7 +1021,7 @@ function cleanFile(f){
     createdAt:Number(f.createdAt)||Date.now()
   };
 }
-function storeFiles(){save(KEYS.files,files)}
+function storeFiles(){/* files ab server par sync hote hain — har mutation direct API call karta hai */}
 function isCollected(f){return library.some(i=>i.id===f.id)||buyerOrders.some(o=>o.fileId===f.id&&(o.status==='paid'||o.unlocked))}
 function fmtOf(f){return FORMATS[kindOf(f.category)]}
 function fmtName(f){const k=kindOf(f.category);return k==='xml'?'XML preset':FORMATS[k].label+' ('+('.'+extOf(f.name)||'file')+')'}
@@ -989,21 +1035,31 @@ function triggerDownload(name,blob){
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 function downloadText(name,text){triggerDownload(name,new Blob([text],{type:'application/xml;charset=utf-8'}))}
-async function downloadFile(f){
-  let data=await getBlob(f.id);
-  if(!data&&f.text)data=new Blob([f.text],{type:'application/xml;charset=utf-8'});
-  if(!data){toast('File data nahi mila — owner console me re-upload ya backup import karo.');return false}
-  triggerDownload(f.name,data);
-  return true;
+async function downloadFile(f,code,orderRef){
+  let url='/api/download?id='+encodeURIComponent(f.id);
+  if(code)url+='&code='+encodeURIComponent(code);
+  else if(orderRef)url+='&order='+encodeURIComponent(orderRef);
+  try{
+    const res=await fetch(url);
+    if(!res.ok){const j=await res.json().catch(()=>({}));toast(j.error||'Download failed');return false}
+    const ct=res.headers.get('content-type')||'';
+    if(ct.includes('application/json')){
+      const data=await res.json();
+      if(data.url){const a=document.createElement('a');a.href=data.url;a.download=String(f.name||'file').replace(/[\\/\x00-\x1f]/g,'_');document.body.append(a);a.click();a.remove();return true}
+      toast('Download link nahi mila');return false;
+    }
+    const blob=await res.blob();
+    triggerDownload(f.name,blob);
+    return true;
+  }catch(e){toast('Download failed: '+(e.message||e));return false}
 }
 async function copyTxt(t){try{await navigator.clipboard.writeText(t);toast('Copied ✓')}catch{toast('Copy nahi hua — manually select karo')}}
-function addToLibrary(f,viaCode){
+function addToLibrary(f,viaCode,code){
   if(library.some(x=>x.id===f.id))return;
-  const entry={id:f.id,name:f.name,category:f.category,at:Date.now(),viaCode:!!viaCode};
-  if(f.text&&f.text.length<200000)entry.text=f.text;
+  const entry={id:f.id,name:f.name,category:f.category,at:Date.now(),viaCode:!!viaCode,code:code||''};
   library.push(entry);save(KEYS.library,library);
 }
-async function libDownload(entry){return downloadFile({id:entry.id,name:entry.name,text:entry.text||''})}
+async function libDownload(entry){return downloadFile({id:entry.id,name:entry.name},entry.code||'')}
 
 /* ---------- Store rendering ---------- */
 function renderStore(){
@@ -1041,11 +1097,11 @@ function renderStore(){
   const feat=pub[0];
   if(feat){$('heroFile').textContent=feat.name;$('heroCode').textContent=feat.preview;$('heroPrice').textContent=feat.price?money(feat.price)+' 🔒':'Free'}
   const prem=pub.filter(f=>f.price>0);
-  $('redeemFileSelect').innerHTML=prem.length?prem.map(f=>`<option value="${esc(f.id)}">${esc(f.name)} — ${money(f.price)} · ${esc(fmtOf(f).short)} ${f.unlockCode?'· 🔑 Code Set':'· ⚠ No code set'}</option>`).join(''):'<option value="">No premium files yet</option>';
+  $('redeemFileSelect').innerHTML=prem.length?prem.map(f=>`<option value="${esc(f.id)}">${esc(f.name)} — ${money(f.price)} · ${esc(fmtOf(f).short)} ${f.hasCode?'· 🔑 Code Set':'· ⚠ No code set'}</option>`).join(''):'<option value="">No premium files yet</option>';
 }
 
 function renderConnection(){
-  $('ownerState').textContent=isOwner?'✓ Owner · Local Preview (Code System ON)':'⌑ Console locked';
+  $('ownerState').textContent=isOwner?'✓ Owner · Server Synced (Code System ON)':'⌑ Console locked';
   $('ownerLabel').textContent=isOwner?'Console open':'Owner access';
   $('consoleOpen').hidden=!isOwner;
   $('consoleLocked').hidden=isOwner;
@@ -1060,7 +1116,7 @@ function renderOwner(){
   $('ownerPaid').textContent=String(allOrders.filter(o=>o.status==='paid'||o.unlocked).length).padStart(2,'0');
   $('ownerPremium').textContent=String(files.filter(f=>f.price>0).length).padStart(2,'0');
   const total=files.reduce((s,f)=>s+(Number(f.size)||0),0);
-  $('storageInfo').textContent=files.length+' files · '+sizeLabel(total)+(idbOK?'':' · ⚠ session only');
+  $('storageInfo').textContent=files.length+' files · '+sizeLabel(total)+' · server synced';
   $('ownerOrders').innerHTML=allOrders.length?allOrders.map(o=>{
     const f=files.find(x=>x.id===o.fileId);
     const code=f&&f.unlockCode;
@@ -1116,11 +1172,7 @@ async function openPreview(id){
   $('previewTitle').textContent=f.name;
   $('previewMeta').textContent=(f.title||fmtOf(f).label)+' · '+fmtName(f)+' · '+sizeLabel(f.size)+' · '+(f.price?money(f.price):'Free');
   if(bin){
-    const blob=await getBlob(f.id);
-    let head;
-    if(blob){try{head=await readBytes(blob,512)}catch(e){head=new Uint8Array()}}
-    if(!head)head=new TextEncoder().encode(f.preview||'');
-    $('previewCode').textContent='BINARY PROJECT FILE — '+fmtOf(f).label+'\nSize: '+sizeLabel(f.size)+'\nFull file sirf unlock code ke baad milega.\n\nFIRST BYTES (hex + ascii)\n'+hexDump(head,16)+'\n…';
+    $('previewCode').textContent=f.preview||('BINARY PROJECT FILE — '+fmtOf(f).label+'\nSize: '+sizeLabel(f.size));
     $('copyPreview').hidden=true;
   }else{
     $('previewCode').textContent=f.preview||'No preview.';
@@ -1138,7 +1190,7 @@ async function acquire(id){
   const lib=library.find(x=>x.id===id);
   if(lib){await libDownload(lib);toast('Downloading your collected file ↓');return}
   const paid=buyerOrders.find(x=>x.fileId===id&&(x.status==='paid'||x.unlocked));
-  if(paid){const ok=await downloadFile(f);if(ok)toast('Premium file unlocked ✓ Downloading…');return}
+  if(paid){const ok=await downloadFile(f,null,paid.id);if(ok)toast('Premium file unlocked ✓ Downloading…');return}
   if(!f.price){
     addToLibrary(f,false);renderStore();
     const ok=await downloadFile(f);
@@ -1161,7 +1213,8 @@ async function acquire(id){
 function persistOrder(o){
   const i=buyerOrders.findIndex(x=>x.id===o.id);
   if(i>=0)buyerOrders[i]={...buyerOrders[i],...o};else buyerOrders.unshift(o);
-  save(KEYS.orders,buyerOrders);
+  if(o.buyer&&o.buyer.phone)localStorage.setItem('pef_buyer_phone',o.buyer.phone);
+  apiSend('/api/orders',(i>=0?'PUT':'POST'),o).catch(e=>{console.warn('order sync fail',e)});
   renderStore();
   if(isOwner)renderOwner();
 }
@@ -1200,7 +1253,7 @@ function paintOrder(){
   else{title='Waiting for payment + code';desc='Pehle UPI se pay karo, UTR submit karo, phir Instagram par message karke code lo. Bina code file nahi milegi.';step=1}
   $('orderStatusBox').innerHTML=`${unlocked?'<div class="success-mark">✓</div>':'<span class="pill"><span class="dot"></span> '+(premium?'🔒 LOCKED — CODE PENDING':'PENDING')+'</span>'}<h3>${esc(title)}</h3><p>${esc(desc)}</p><div class="timeline"><span class="done"></span><span class="${step>=2?'done':''}"></span><span class="${step>=3?'done':''}"></span></div>${unlocked?'<button class="btn solid full submit" type="button" id="downloadCurrent">Download file ↓</button>':premium?'<p class="fine" style="margin-top:14px">👆 Upar code box me code dalo, ya Instagram DM se code lo.</p>':''}`;
   const dc=$('downloadCurrent');
-  if(dc)dc.onclick=async()=>{if(f){const ok=await downloadFile(f);if(ok)toast('Downloading ↓')}};
+  if(dc)dc.onclick=async()=>{if(f){const ok=await downloadFile(f,null,o.id);if(ok)toast('Downloading ↓')}};
 }
 
 function openOrder(id){
@@ -1211,13 +1264,11 @@ function openOrder(id){
   openDlg('checkoutDialog');
 }
 
-function checkCodeForOrder(o,code){
+async function checkCodeForOrder(o,code){
+  const res=await verifyCode(o.fileId,code);
+  if(!res.ok)return{ok:false,msg:res.error||'Galat code.'};
   const f=files.find(x=>x.id===o.fileId);
-  if(!f)return{ok:false,msg:'File not found.'};
-  if(!f.price)return{ok:true,file:f};
-  if(!f.unlockCode)return{ok:false,msg:'Owner ne abhi is file ka code set nahi kiya hai. Instagram par message karke code maango.'};
-  if(normCode(code)===normCode(f.unlockCode))return{ok:true,file:f};
-  return{ok:false,msg:'❌ Galat code! Ye code is file ka nahi hai. Sahi code ke liye Instagram DM par creator se confirm karo.'};
+  return{ok:true,file:f};
 }
 
 function codeGuard(){if(Date.now()<codeLockUntil)return 'Bahut galat attempts. '+Math.ceil((codeLockUntil-Date.now())/1000)+' sec baad try karo.';return ''}
@@ -1242,7 +1293,7 @@ function openRedeem(preFileId){renderStore();if(preFileId)$('redeemFileSelect').
 /* ---------- Info dialogs ---------- */
 const info={
   license:{title:'Single-user license',html:'<h3>Made for your own projects</h3><p>Purchased XML preset, Elite Motion project ya After Effects project ko personal &amp; commercial video projects me use/modify kar sakte ho.</p><h3>Do not redistribute</h3><p>Raw file (XML / .amproj / .aep / .mogrt) ko resell/share mat karo. Sample illustrative hai, editor compatibility pehle check karo. Premium file ka code sirf tumhare liye hai — code share karna license violation hai.</p>'},
-  privacy:{title:'Privacy & order data',html:'<h3>What an order contains</h3><p>Name, mobile, optional email, file, amount, UTR creator ke saath share hota hai taaki wo payment verify karke Instagram par code de sake.</p><h3>Payments</h3><p>Website kabhi UPI PIN, OTP, card ya bank password nahi maangta. Payment sirf apne trusted UPI app me karo.</p><h3>File storage</h3><p>Is local preview me uploaded files (including project files) tumhare browser ke IndexedDB me rehte hain. Doosre device par le jaane ke liye Owner Console se backup export karo.</p>'},
+  privacy:{title:'Privacy & order data',html:'<h3>What an order contains</h3><p>Name, mobile, optional email, file, amount, UTR creator ke saath share hota hai taaki wo payment verify karke Instagram par code de sake.</p><h3>Payments</h3><p>Website kabhi UPI PIN, OTP, card ya bank password nahi maangta. Payment sirf apne trusted UPI app me karo.</p><h3>File storage</h3><p>Uploaded files server (cloud) par store hoti hain — XML presets database me, project files secure cloud storage me. Isliye ek phone se upload ki hui file sab phones par website se accessible hai. Premium files sirf sahi unlock code par download hoti hain.</p>'},
   formats:{title:'Formats & code process',html:'<h3>Supported files</h3><p><b>XML presets</b> (.xml) — video effects &amp; color grades, max 2 MB.</p><p><b>Elite Motion projects</b> (.amproj, .amp, .am, .zip bundle) — max 40 MB.</p><p><b>After Effects projects</b> (.aep, .aepx, .aet, .mogrt, .zip bundle) — max 250 MB.</p><h3>Code process — sabhi premium files par</h3><p>1. Premium file chuno → order banao → UPI ID <code>'+esc(upiId())+'</code> par exact amount bhejo → UTR submit karo.</p><p>2. <a href="'+igDM()+'" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">Instagram DM (@'+esc(igHandle())+')</a> par order reference + UTR bhejo.</p><p>3. Creator payment verify karke us file ka secret unlock code DM par bhejega.</p><p>4. Website par code dalo (My Orders → Enter Code, ya "Have a Code") → file turant unlock + download. <strong>Bina code / galat code par download nahi khulega.</strong></p><h3>Free files</h3><p>₹0 wali files bina code ke turant download hoti hain.</p>'},
   notifications:{title:'Code kaise milega? Full process',html:'<h3>1. Order + UPI Payment</h3><p>Premium file par "Get file" dabao, order banao, UPI ID <code>'+esc(upiId())+'</code> par exact amount bhejo, UTR submit karo.</p><h3>2. Instagram DM — Code yahin milega</h3><p><a href="'+igDM()+'" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">Send Message to Insta ID (@'+esc(igHandle())+')</a> dabao — DM options khulenge (ig.me DM link, profile → Message, ya Instagram app). Wahan apna Order Reference + UTR bhejo.</p><h3>3. Creator verify karega</h3><p>Creator bank/UPI app me payment check karke tumhe DM par us file ka secret unlock code bhejega. Ye code store page par kahin public nahi hota.</p><h3>4. Website par code dalo</h3><p>My Orders → apna order kholo → 🔐 code box me code enter karo → XML / Elite Motion project / After Effects project instantly unlock + download. <strong>Bina code / galat code par download nahi khulega.</strong></p><h3>Owner ke liye</h3><p>Owner Console → Files, Pricing &amp; Codes me har premium file ka alag code set karo. Price lagate hi code box active ho jata hai — XML aur project files dono ke liye.</p>'}
 };
@@ -1277,27 +1328,31 @@ async function upload(list,forced){
     if(input.size>fmt.max){setLog(row,'bad','✕ '+input.name+' — too large ('+sizeLabel(input.size)+' > '+sizeLabel(fmt.max)+')');continue}
     const id=uid();
     try{
-      let pvw='',title='',mime=input.type||fmt.mime;
+      let pvw='',title='',mime=input.type||fmt.mime,text='',storagePath='';
       if(kind==='xml'){
-        const text=await readText(input);
-        const doc=new DOMParser().parseFromString(text,'application/xml');
+        const txt=await readText(input);
+        const doc=new DOMParser().parseFromString(txt,'application/xml');
         if(doc.querySelector('parsererror')){setLog(row,'bad','✕ '+input.name+' — invalid XML file');continue}
         title=doc.documentElement.getAttribute('name')||'';
-        pvw=text.slice(0,3000);
+        pvw=txt.slice(0,3000);
+        text=txt;
       }else{
         const head=await readBytes(input,16);
         title=fmt.short+' project';
         pvw=binPreview(head,{name:input.name,category:kind,size:input.size});
+        storagePath=id+'/'+input.name;
+        setLog(row,'wait','⏳ '+input.name+' — server par upload ho raha hai…');
+        await uploadToStorage(storagePath,input,mime);
       }
-      const stored=await putBlob(id,input);
-      files.push(cleanFile({id,name:input.name,title,category:kind==='xml'?(/grade/i.test(pvw)?'grades':'effects'):kind,price:0,unlockCode:'',published:false,size:input.size,createdAt:Date.now(),preview:pvw,hasBlob:true,mime}));
+      const payload={id,name:input.name,title,category:kind==='xml'?(/grade/i.test(pvw)?'grades':'effects'):kind,price:0,unlockCode:'',published:false,size:input.size,createdAt:Date.now(),preview:pvw,text,mime,storagePath};
+      const created=await apiSend('/api/files','POST',payload,true);
+      files.unshift(mapAsset(created));
       added++;
-      setLog(row,'ok','✔ '+input.name+' — '+fmt.label+' · '+sizeLabel(input.size)+(stored?'':' · ⚠ session only (browser storage full)'));
+      setLog(row,'ok','✔ '+input.name+' — '+fmt.label+' · '+sizeLabel(input.size)+' · server par save ✓ (sab phones par visible)');
     }catch(err){setLog(row,'bad','✕ '+input.name+' — '+(err.message||'upload failed'))}
   }
-  storeFiles();renderStore();renderOwner();
+  renderStore();renderOwner();
   if(added){showTab('Files');toast(added+' file added as draft — ab Price lagao, phir 🔑 Code set karo')}
-  if(!idbOK)toast('Browser storage full — kuch files sirf is session tak rahengi.');
 }
 
 /* ---------- Backup ---------- */
@@ -1311,58 +1366,27 @@ function base64ToBuffer(b64){const bin=atob(b64);const u8=new Uint8Array(bin.len
 
 async function exportBackup(){
   toast('Backup ban raha hai…');
-  const meta=files.map(f=>({...f}));
   try{
-    if(await ensureZip()){
-      const zip=new JSZip();
-      zip.file('manifest.json',JSON.stringify({version:3,exportedAt:new Date().toISOString(),files:meta},null,2));
-      for(const f of files){const blob=await getBlob(f.id);if(blob)zip.file('blobs/'+f.id,blob)}
-      const out=await zip.generateAsync({type:'blob',compression:'STORE'});
-      triggerDownload('priyanshuefyt-backup-'+new Date().toISOString().slice(0,10)+'.zip',out);
-      toast('Backup exported ✓ (files + codes included) — safe rakho');
-    }else{
-      const payload={version:3,exportedAt:new Date().toISOString(),files:[]};
-      let skipped=0;
-      for(const f of files){
-        const copy={...f};delete copy.data;
-        const blob=await getBlob(f.id);
-        if(blob){const buf=await toArrayBuffer(blob);if(buf.byteLength<=25*1024*1024)copy.data=blobToBase64(buf);else skipped++}
-        payload.files.push(copy);
-      }
-      downloadText('priyanshuefyt-backup.json',JSON.stringify(payload));
-      toast(skipped?'Backup exported (badi files skip hui — ZIP export ke liye internet chahiye)':'Backup exported ✓');
-    }
+    const data=await apiGet('/api/files',true);
+    const payload={version:4,exportedAt:new Date().toISOString(),files:data};
+    downloadText('priyanshuefyt-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(payload,null,2));
+    toast('Backup exported ✓ ('+data.length+' files — metadata + codes). Binary files server par hi rehti hain.');
   }catch(err){toast('Backup failed: '+(err.message||err))}
 }
 
 async function importBackup(file){
   toast('Backup import ho raha hai…');
   try{
-    let list,getData;
-    if(/\.zip$/i.test(file.name)){
-      if(!(await ensureZip()))throw new Error('ZIP support load nahi hua — internet check karo ya JSON backup use karo');
-      const zip=await JSZip.loadAsync(file);
-      const mf=zip.file('manifest.json');
-      if(!mf)throw new Error('Invalid backup zip');
-      const data=JSON.parse(await mf.async('string'));
-      if(!Array.isArray(data.files))throw new Error('Invalid backup');
-      list=data.files;
-      getData=async id=>{const z=zip.file('blobs/'+id);return z?await z.async('arraybuffer'):null};
-    }else{
-      const data=JSON.parse(await readText(file));
-      if(!Array.isArray(data.files))throw new Error('Invalid backup');
-      list=data.files;
-      getData=async id=>{const f=list.find(x=>String(x.id)===String(id));return f&&f.data?base64ToBuffer(f.data):null};
+    const data=JSON.parse(await readText(file));
+    if(!Array.isArray(data.files))throw new Error('Invalid backup (JSON with files array chahiye)');
+    let count=0;
+    for(const f of data.files){
+      const payload={id:String(f.id||uid()),name:String(f.name||'untitled'),title:String(f.title||''),category:CATS.includes(f.category)?f.category:'other',price:Math.max(0,Number(f.price)||0),unlockCode:normCode(f.unlockCode||f.unlock_code||''),preview:String(f.preview||''),text:String(f.text||''),mime:String(f.mime||'application/octet-stream'),size:Number(f.size)||0,published:f.published===true,sample:f.sample===true,storagePath:String(f.storagePath||f.storage_path||''),createdAt:Number(f.createdAt)||Date.now()};
+      try{await apiSend('/api/files','POST',payload,true);count++}
+      catch(e){try{await apiSend('/api/files','PUT',payload,true);count++}catch(e2){}}
     }
-    const next=list.map(cleanFile);
-    for(const f of next){
-      const buf=await getData(f.id);
-      if(buf)await putBlob(f.id,new Blob([buf],{type:f.mime||'application/octet-stream'}));
-    }
-    const keep=new Set(next.map(f=>f.id));
-    for(const k of await allBlobKeys()){if(!keep.has(String(k)))await delBlob(k)}
-    files=next;storeFiles();renderStore();renderOwner();
-    toast('Backup imported ✓ '+files.length+' files');
+    await reloadFiles();
+    toast('Backup imported ✓ '+count+' files');
   }catch(err){toast(err.message||'Import failed')}
 }
 
@@ -1376,7 +1400,17 @@ $('ownerList').addEventListener('input',e=>{
 });
 function editFile(id,patch){
   const f=files.find(x=>x.id===id);if(!f)return null;
-  Object.assign(f,patch);storeFiles();return f;
+  Object.assign(f,patch);
+  if('unlockCode' in patch)f.hasCode=!!patch.unlockCode;
+  const srv={id};
+  if('name' in patch)srv.name=patch.name;
+  if('title' in patch)srv.title=patch.title;
+  if('category' in patch)srv.category=patch.category;
+  if('price' in patch)srv.price=patch.price;
+  if('unlockCode' in patch)srv.unlockCode=patch.unlockCode;
+  if('published' in patch)srv.published=patch.published;
+  apiSend('/api/files','PUT',srv,true).catch(e=>{console.warn('edit sync fail',e);toast('⚠ Save failed: '+(e.message||''))});
+  return f;
 }
 $('ownerList').addEventListener('change',e=>{
   const inp=e.target.closest('[data-field]');if(!inp)return;
@@ -1409,7 +1443,7 @@ document.addEventListener('click',async e=>{
   if(t.dataset.upload)pickFiles(t.dataset.upload);
   if(t.dataset.openOrder){closeDlg($('libraryDialog'));setTimeout(()=>openOrder(t.dataset.openOrder),80)}
   if(t.dataset.freeDownload){const f=library.find(x=>x.id===t.dataset.freeDownload);if(f)await libDownload(f)}
-  if(t.dataset.gen){const f=files.find(x=>x.id===t.dataset.gen);if(f){f.unlockCode=genCode(f);storeFiles();renderStore();renderOwner();toast('New code generated: '+f.unlockCode+' — Copy karke rakho, buyer ko DM par dena hai')}}
+  if(t.dataset.gen){const f=files.find(x=>x.id===t.dataset.gen);if(f){const c=genCode(f);editFile(f.id,{unlockCode:c});renderStore();renderOwner();toast('New code generated: '+c+' — Copy karke rakho, buyer ko DM par dena hai')}}
   if(t.dataset.copycode){const f=files.find(x=>x.id===t.dataset.copycode);if(f&&f.unlockCode)copyTxt(f.unlockCode);else toast('Pehle code set / generate karo')}
   if(t.dataset.copyfile){const f=files.find(x=>x.id===t.dataset.copyfile);if(f&&f.unlockCode)copyTxt(dmCodeMsg(f));else toast('Pehle code set / generate karo')}
   if(t.dataset.copydm){const o=buyerOrders.find(x=>x.id===t.dataset.copydm);const f=o&&files.find(x=>x.id===o.fileId);if(f&&f.unlockCode)copyTxt(dmCodeMsg(f)+'\n\nOrder: '+(o.reference||o.id));else toast('Is file ka code set nahi hai')}
@@ -1423,11 +1457,9 @@ document.addEventListener('click',async e=>{
       return;
     }
     removeArm=null;
-    const used=buyerOrders.some(o=>o.fileId===id)||library.some(l=>l.id===id);
-    files=files.filter(f=>f.id!==id);storeFiles();
-    if(!used)delBlob(id);
+    files=files.filter(f=>f.id!==id);
     renderStore();renderOwner();
-    toast(used?'Listing removed (buyer orders ka data safe hai)':'File removed');
+    apiSend('/api/files','DELETE',{id},true).then(()=>toast('File removed')).catch(e=>toast('⚠ Remove failed: '+(e.message||'')));
   }
   if(t.dataset.confirmOrder){
     confirmOrder=buyerOrders.find(o=>o.id===t.dataset.confirmOrder);if(!confirmOrder)return;
@@ -1476,29 +1508,37 @@ $('loginForm').addEventListener('submit',e=>{
   }
   setErr('loginError','');$('passphrase').value='';
   isOwner=true;
-  renderOwner();showTab('Files');
+  renderConnection();
   closeDlg($('loginDialog'));
   $('console').scrollIntoView({behavior:'smooth'});
   toast('Owner console open ✓ Ab XML / Elite Motion / After Effects file upload karo, phir Price + 🔑 Code set karo');
-  if(!$('setupWarning').hidden){showTab('Settings');toast('⚠ Setup pending — Store settings me UPI + Instagram username check karo')}
+  (async()=>{
+    await reloadFiles();
+    await reloadOrders();
+    showTab('Files');
+    renderOwner();
+    if(!$('setupWarning').hidden){showTab('Settings');toast('⚠ Setup pending — Store settings me UPI + Instagram username check karo')}
+  })();
 });
 
 /* Store settings */
-$('settingsForm').addEventListener('submit',e=>{
+$('settingsForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const upi=$('setUpi').value.trim();
   const ig=$('setIg').value.trim().replace(/^@/,'').replace(/[^a-zA-Z0-9._]/g,'');
-  settings={upi,ig:ig||CONFIG.igHandle};
-  save(KEYS.settings,settings);
-  applyLinks();renderStore();
-  $('settingsStatus').textContent='✓ Saved — DM link: '+igDM();
-  toast('Settings saved ✓ Instagram: @'+igHandle()+' · UPI: '+upiId());
+  try{
+    settings=await apiSend('/api/settings','PUT',{upi,ig:ig||CONFIG.igHandle},true);
+    applyLinks();renderStore();
+    $('settingsStatus').textContent='✓ Saved — DM link: '+igDM();
+    toast('Settings saved ✓ Instagram: @'+igHandle()+' · UPI: '+upiId());
+  }catch(err){toast('⚠ Settings save failed: '+(err.message||''))}
 });
-$('resetSettings').onclick=()=>{
-  settings={upi:CONFIG.upi,ig:CONFIG.igHandle};
-  save(KEYS.settings,settings);
-  applyLinks();renderStore();
-  toast('Settings reset to defaults ✓ (@'+igHandle()+')');
+$('resetSettings').onclick=async()=>{
+  try{
+    settings=await apiSend('/api/settings','PUT',{upi:CONFIG.upi,ig:CONFIG.igHandle},true);
+    applyLinks();renderStore();
+    toast('Settings reset to defaults ✓ (@'+igHandle()+')');
+  }catch(err){toast('⚠ Reset failed: '+(err.message||''))}
 };
 
 /* Notification settings */
@@ -1548,20 +1588,22 @@ $('paymentForm').addEventListener('submit',e=>{
   paintOrder();
   toast('Payment details submitted ✓ Ab Instagram par code maango');
 });
-$('codeForm').addEventListener('submit',e=>{
+$('codeForm').addEventListener('submit',async e=>{
   e.preventDefault();
   if(!currentOrder)return;
   const guard=codeGuard();
   if(guard){setErr('codeError',guard);return}
-  const res=checkCodeForOrder(currentOrder,$('unlockCodeInput').value);
+  const code=$('unlockCodeInput').value;
+  const res=await checkCodeForOrder(currentOrder,code);
   if(!res.ok){codeFail();setErr('codeError',res.msg);return}
   codePass();setErr('codeError','');
   currentOrder.status='paid';
   currentOrder.unlocked=true;
   persistOrder(currentOrder);
-  addToLibrary(res.file,true);
+  const f=files.find(x=>x.id===currentOrder.fileId);
+  addToLibrary(f,true,code);
   paintOrder();
-  toast('🔓 Code accepted — file unlocked ✓ Download shuru');
+  if(f){const ok=await downloadFile(f,code);if(ok)toast('🔓 Code accepted — file unlocked ✓ Download shuru')}
 });
 $('copyUpi').onclick=()=>copyTxt(upiId());
 $('refreshOrder').onclick=()=>{
@@ -1581,13 +1623,14 @@ $('redeemForm').addEventListener('submit',async e=>{
   if(!f){setErr('redeemError','Premium file select karo');return}
   const guard=codeGuard();
   if(guard){setErr('redeemError',guard);return}
-  const res=checkCodeForOrder({fileId:f.id,price:f.price},$('redeemCodeInput').value);
+  const code=$('redeemCodeInput').value;
+  const res=await checkCodeForOrder({fileId:f.id,price:f.price},code);
   if(!res.ok){codeFail();setErr('redeemError',res.msg);return}
   codePass();setErr('redeemError','');
-  addToLibrary(f,true);
+  addToLibrary(f,true,code);
   const existing=buyerOrders.find(o=>o.fileId===f.id);
-  if(existing){existing.status='paid';existing.unlocked=true;save(KEYS.orders,buyerOrders);renderStore();if(isOwner)renderOwner()}
-  const ok=await downloadFile(f);
+  if(existing){existing.status='paid';existing.unlocked=true;persistOrder(existing);renderStore();if(isOwner)renderOwner()}
+  const ok=await downloadFile(f,code);
   if(ok)toast('🔓 Code accepted — download shuru ↓');
   closeDlg($('redeemDialog'));
 });
@@ -1603,7 +1646,7 @@ $('confirmPayment').onclick=()=>{
   toast('Order paid ✓ Ab Instagram DM par code bhejo');
   if(f&&f.unlockCode)copyTxt(dmCodeMsg(f));
 };
-$('refreshOrders').onclick=()=>{renderOwner();toast('Orders refreshed ↻')};
+$('refreshOrders').onclick=async()=>{await reloadOrders();renderOwner();toast('Orders refreshed ↻')};
 
 /* Upload events */
 $('fileInput').addEventListener('change',e=>{upload(e.target.files,uploadKind);uploadKind=null});
@@ -1625,19 +1668,25 @@ $('importBackup').onclick=()=>$('importInput').click();
 $('importInput').addEventListener('change',e=>{const f=e.target.files[0];if(f)importBackup(f);e.target.value=''});
 
 /* Logout */
-$('logout').onclick=()=>{isOwner=false;renderOwner();toast('Owner console closed')};
+$('logout').onclick=()=>{isOwner=false;(async()=>{await reloadFiles();await reloadOrders();renderOwner();toast('Owner console closed')})()};
 
 /* ---------- Init ---------- */
 $('year').textContent=new Date().getFullYear();
-files=(safeRead(KEYS.files,null)||[]);
-if(!Array.isArray(files)||!files.length){files=seedData.map(cleanFile);storeFiles()}else{files=files.map(cleanFile)}
-(function(){
-  const n=safeRead(KEYS.notify,null);
-  if(n){if($('ownerPhone'))$('ownerPhone').value=n.phone||'';if($('notificationChannel'))$('notificationChannel').value=n.channel||'whatsapp';if($('ownerEmail'))$('ownerEmail').value=n.email||''}
+/* Jab page wapas visible ho (tab switch back), toh naye files/orders refresh ho jaayein —
+   cross-device freshness: doosre phone par upload ki hui file yahan bhi dikhe. */
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden){reloadFiles().then(()=>{if(isOwner)reloadOrders().then(renderOwner)})}
+});
+(async function init(){
+  try{settings=await apiGet('/api/settings')}catch(e){settings={upi:CONFIG.upi,ig:CONFIG.igHandle}}
+  await reloadFiles();
+  await reloadOrders();
+  (function(){
+    const n=safeRead(KEYS.notify,null);
+    if(n){if($('ownerPhone'))$('ownerPhone').value=n.phone||'';if($('notificationChannel'))$('notificationChannel').value=n.channel||'whatsapp';if($('ownerEmail'))$('ownerEmail').value=n.email||''}
+  })();
+  applyLinks();renderStore();renderOwner();
 })();
-renderStore();
-renderOwner();
-applyLinks();
 </script>
 </body>
 </html>
