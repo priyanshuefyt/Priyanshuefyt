@@ -1,42 +1,5 @@
 {
-  "version": 1797334935296,
-  "updatedAt": "2026-12-15T11:42:15.296Z",
-  "projects": [
-    {
-      "id": "brand-reel",
-      "title": "Cinematic brand reel",
-      "category": "editing",
-      "year": "2026",
-      "meta": "High-contrast commercial edit with rhythmic cuts, color grade, and motion graphics.",
-      "media": "",
-      "tone": "a"
-    },
-    {
-      "id": "product-film",
-      "title": "Product film",
-      "category": "editing",
-      "year": "2025",
-      "meta": "Clean product motion piece with subtle transitions and audio-led pacing.",
-      "media": "",
-      "tone": "b"
-    },
-    {
-      "id": "editorial-site",
-      "title": "Editorial web experience",
-      "category": "web",
-      "year": "2026",
-      "meta": "Bespoke editorial site with scroll-driven interactions, typography, and responsive motion.",
-      "media": "",
-      "tone": "c"
-    },
-    {
-      "id": "social-cuts",
-      "title": "Social cut series",
-      "category": "editing",
-      "year": "2025",
-      "meta": "Short-form edits built for retention, clear hooks, and platform-native framing.",
-      "media": "",
-      "tone": "d"
-    }
-  ]
+  "version": 1797335095334,
+  "updatedAt": "2026-12-15T11:44:55.334Z",
+  "projects": []
 }
