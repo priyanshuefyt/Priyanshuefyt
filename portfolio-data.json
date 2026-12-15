@@ -1,5 +1,15 @@
 {
-  "version": 1797335904792,
-  "updatedAt": "2026-12-15T11:58:24.792Z",
-  "projects": []
+  "version": 1797336208826,
+  "updatedAt": "2026-12-15T12:03:28.826Z",
+  "projects": [
+    {
+      "id": "0d601080-c733-48f3-b58f-517fb19e8390",
+      "title": "Project website",
+      "category": "web",
+      "year": "2026",
+      "meta": "XML and aep website",
+      "media": "https://priyanshuefyt.github.io/Priyanshuefyt/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAb21jcAWOC7pleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABpwo-MVeKsojz3rUHvJMMT6dyB1PP0IT8k6hd1tGsmsXP72kiN8ppBjr_QWkZ_aem_OLSXRMmHi4x7mhsDx6O_YA",
+      "tone": "a"
+    }
+  ]
 }
