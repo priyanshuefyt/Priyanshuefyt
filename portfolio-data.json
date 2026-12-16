@@ -1,7 +1,17 @@
 {
-  "version": 1797384815868,
-  "updatedAt": "2026-12-16T01:33:35.868Z",
+  "version": 1797384953973,
+  "updatedAt": "2026-12-16T01:35:53.973Z",
   "projects": [
+    {
+      "id": "5035c2e3-e167-424e-b970-5ffecc49e73e",
+      "title": "Vyapar counter app",
+      "category": "editing",
+      "year": "2026",
+      "meta": "Billing app",
+      "media": "",
+      "website": "https://priyanshuefyt.github.io/Vyapar-counter-/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAb21jcAWOyi1leHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp9-buCWhp_WNDpJdaURS6h-a_ff7XzH6UmVjCTVr_bD5lIoAz3K-UVt2K13S_aem_aN7pkUQgFTXozxDDwSAapw",
+      "tone": "b"
+    },
     {
       "id": "d317c01e-0db1-49c8-a8fa-97611486ff55",
       "title": "XML and aep website",
