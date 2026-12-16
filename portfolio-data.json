@@ -1,5 +1,16 @@
 {
-  "version": 1797384755629,
-  "updatedAt": "2026-12-16T01:32:35.629Z",
-  "projects": []
+  "version": 1797384815868,
+  "updatedAt": "2026-12-16T01:33:35.868Z",
+  "projects": [
+    {
+      "id": "d317c01e-0db1-49c8-a8fa-97611486ff55",
+      "title": "XML and aep website",
+      "category": "editing",
+      "year": "2026",
+      "meta": "Website",
+      "media": "",
+      "website": "https://priyanshuefyt.github.io/Priyanshuefyt/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAb21jcAWOyapleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABpwhmcrgKdd_FjC6-_BjP0FYDzJED6G-VucCpVYni0ak9tauY413jcMDve-Kh_aem_ZtmaD5B6Z_xaGtYeKbPIpA",
+      "tone": "a"
+    }
+  ]
 }
