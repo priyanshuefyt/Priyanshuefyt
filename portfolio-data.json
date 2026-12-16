@@ -1,7 +1,17 @@
 {
-  "version": 1797384953973,
-  "updatedAt": "2026-12-16T01:35:53.973Z",
+  "version": 1797385038274,
+  "updatedAt": "2026-12-16T01:37:18.274Z",
   "projects": [
+    {
+      "id": "dcf66678-e24f-4c68-b9f3-f4ec9b0a71c0",
+      "title": "3d ad",
+      "category": "editing",
+      "year": "2026",
+      "meta": "3d ad for our website",
+      "media": "",
+      "website": "https://priyanshuefyt.github.io/Priyanshu-ad/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAb21jcAWOyphleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp-NPIqDVooC7WD0Hrpdi0GpDENVOvtgyed5cGEi4FiNLElb7u32Hmj5J3mu2_aem_k5RBO-vlSOWIKlZCp6To3A",
+      "tone": "c"
+    },
     {
       "id": "5035c2e3-e167-424e-b970-5ffecc49e73e",
       "title": "Vyapar counter app",
